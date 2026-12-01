@@ -5,10 +5,10 @@ Change the values here if your MySQL details are different.
 import os
 
 # ---------- MySQL database settings ----------
-DB_HOST = os.getenv("DB_HOST", "127.0.0.1")
+DB_HOST = os.getenv("DB_HOST", "Local_Host")
 DB_PORT = int(os.getenv("DB_PORT", "3306"))
-DB_USER = os.getenv("DB_USER", "data-scientist")
-DB_PASSWORD = os.getenv("DB_PASSWORD", "Saumy@123")
+DB_USER = os.getenv("DB_USER", "admin")
+DB_PASSWORD = os.getenv("DB_PASSWORD", "Admin@123")
 DB_NAME = os.getenv("DB_NAME", "college_management_db")
 
 # ---------- JWT (login token) settings ----------
