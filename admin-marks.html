@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Marks</title>
+    <link rel="stylesheet" href="App.css">
+</head>
+
+<body class="dashboard-page" data-page="admin-marks">
+    <div class="wrapper">
+
+        <div class="topbar">
+            <div>
+                <h2>Admin Dashboard</h2>
+                <span class="welcome">Logged in as <b id="welcome-name"></b></span>
+            </div>
+            <button type="button" id="logout-btn" class="btn">Logout</button>
+        </div>
+
+        <div class="tabs">
+            <a href="admin.html" class="tab">Students</a>
+            <a href="admin-marks.html" class="tab active">Marks</a>
+            <a href="admin-attendance.html" class="tab">Attendance</a>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <!-- Add / Edit marks form -->
+        <div class="card">
+            <h3 id="form-title">Add Marks</h3>
+
+            <form id="mark-form" novalidate>
+                <input type="hidden" id="mark-id">
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label class="label" for="student_id">Student</label>
+                        <select class="input" id="student_id">
+                            <option value="">Select student</option>
+                        </select>
+                        <span class="error" id="student_id-error"></span>
+                    </div>
+
+                    <div class="field">
+                        <label class="label" for="subject">Subject</label>
+                        <input class="input" type="text" id="subject" placeholder="e.g. Data Structures">
+                        <span class="error" id="subject-error"></span>
+                    </div>
+
+                    <div class="field">
+                        <label class="label" for="semester">Semester</label>
+                        <select class="input" id="semester">
+                            <option value="">Select semester</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                        </select>
+                        <span class="error" id="semester-error"></span>
+                    </div>
+
+                    <div class="field">
+                        <label class="label" for="marks_obtained">Marks Obtained</label>
+                        <input class="input" type="text" id="marks_obtained" placeholder="e.g. 78">
+                        <span class="error" id="marks_obtained-error"></span>
+                    </div>
+
+                    <div class="field">
+                        <label class="label" for="max_marks">Maximum Marks</label>
+                        <input class="input" type="text" id="max_marks" value="100">
+                        <span class="error" id="max_marks-error"></span>
+                    </div>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn" id="save-btn">Add Marks</button>
+                    <button type="button" class="btn btn-cancel" id="cancel-btn">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Marks list -->
+        <div class="card">
+            <div class="toolbar">
+                <h3>All Marks</h3>
+                <select class="input" id="filter-student">
+                    <option value="">All students</option>
+                </select>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Roll No</th>
+                            <th>Student</th>
+                            <th>Subject</th>
+                            <th>Sem</th>
+                            <th>Marks</th>
+                            <th>Out Of</th>
+                            <th>%</th>
+                            <th>Result</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="marks-body">
+                        <tr><td colspan="9" class="empty">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="App.js"></script>
+</body>
+
+</html>

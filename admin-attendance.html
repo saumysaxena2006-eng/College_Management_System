@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Attendance</title>
+    <link rel="stylesheet" href="App.css">
+</head>
+
+<body class="dashboard-page" data-page="admin-attendance">
+    <div class="wrapper">
+
+        <div class="topbar">
+            <div>
+                <h2>Admin Dashboard</h2>
+                <span class="welcome">Logged in as <b id="welcome-name"></b></span>
+            </div>
+            <button type="button" id="logout-btn" class="btn">Logout</button>
+        </div>
+
+        <div class="tabs">
+            <a href="admin.html" class="tab">Students</a>
+            <a href="admin-marks.html" class="tab">Marks</a>
+            <a href="admin-attendance.html" class="tab active">Attendance</a>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <!-- Add / Edit attendance form -->
+        <div class="card">
+            <h3 id="form-title">Add Attendance</h3>
+
+            <form id="attendance-form" novalidate>
+                <input type="hidden" id="attendance-id">
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label class="label" for="student_id">Student</label>
+                        <select class="input" id="student_id">
+                            <option value="">Select student</option>
+                        </select>
+                        <span class="error" id="student_id-error"></span>
+                    </div>
+
+                    <div class="field">
+                        <label class="label" for="subject">Subject</label>
+                        <input class="input" type="text" id="subject" placeholder="e.g. Operating Systems">
+                        <span class="error" id="subject-error"></span>
+                    </div>
+
+                    <div class="field">
+                        <label class="label" for="total_classes">Total Classes</label>
+                        <input class="input" type="text" id="total_classes" placeholder="e.g. 40">
+                        <span class="error" id="total_classes-error"></span>
+                    </div>
+
+                    <div class="field">
+                        <label class="label" for="attended_classes">Classes Attended</label>
+                        <input class="input" type="text" id="attended_classes" placeholder="e.g. 34">
+                        <span class="error" id="attended_classes-error"></span>
+                    </div>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn" id="save-btn">Add Attendance</button>
+                    <button type="button" class="btn btn-cancel" id="cancel-btn">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Attendance list -->
+        <div class="card">
+            <div class="toolbar">
+                <h3>All Attendance</h3>
+                <select class="input" id="filter-student">
+                    <option value="">All students</option>
+                </select>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Roll No</th>
+                            <th>Student</th>
+                            <th>Subject</th>
+                            <th>Attended</th>
+                            <th>Total</th>
+                            <th>Attendance</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendance-body">
+                        <tr><td colspan="8" class="empty">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="App.js"></script>
+</body>
+
+</html>

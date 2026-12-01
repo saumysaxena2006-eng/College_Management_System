@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="App.css">
+</head>
+
+<body class="dashboard-page" data-page="student">
+    <div class="wrapper">
+
+        <div class="topbar">
+            <div>
+                <h2>Student Dashboard</h2>
+                <span class="welcome">Welcome, <b id="welcome-name"></b></span>
+            </div>
+            <button type="button" id="logout-btn" class="btn">Logout</button>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <!-- Profile -->
+        <div class="card">
+            <h3>My Profile</h3>
+            <div class="profile">
+                <div><b>Roll Number</b><span id="p-roll">-</span></div>
+                <div><b>Name</b><span id="p-name">-</span></div>
+                <div><b>Email</b><span id="p-email">-</span></div>
+                <div><b>Phone</b><span id="p-phone">-</span></div>
+                <div><b>Department</b><span id="p-dept">-</span></div>
+                <div><b>Semester</b><span id="p-sem">-</span></div>
+            </div>
+        </div>
+
+        <!-- Summary boxes -->
+        <div class="stats">
+            <div class="stat"><span class="number" id="s-subjects">0</span><span class="caption">Subjects</span></div>
+            <div class="stat"><span class="number" id="s-marks">0 / 0</span><span class="caption">Total Marks</span></div>
+            <div class="stat"><span class="number" id="s-percentage">0%</span><span class="caption">Overall Percentage</span></div>
+            <div class="stat"><span class="number" id="s-attendance">0%</span><span class="caption">Overall Attendance</span></div>
+        </div>
+
+        <!-- Marks -->
+        <div class="card">
+            <h3>My Marks</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Semester</th>
+                            <th>Marks</th>
+                            <th>Out Of</th>
+                            <th>Percentage</th>
+                            <th>Result</th>
+                        </tr>
+                    </thead>
+                    <tbody id="marks-body">
+                        <tr><td colspan="6" class="empty">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Attendance -->
+        <div class="card">
+            <h3>My Attendance</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Attended</th>
+                            <th>Total</th>
+                            <th>Attendance</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendance-body">
+                        <tr><td colspan="5" class="empty">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="App.js"></script>
+</body>
+
+</html>
