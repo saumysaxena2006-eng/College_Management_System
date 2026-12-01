@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="App.css">
+</head>
+
+<body data-page="login">
+
+    <div class="other">
+        <div class="login-container">
+            <h2>Login</h2>
+
+            <div id="message" class="message"></div>
+
+            <div class="login">
+                <form id="login-form" novalidate>
+
+                    <label for="username" class="label">Username:</label>
+                    <input type="text" id="username" name="username" class="input" placeholder="Roll number or admin">
+                    <span class="error" id="username-error"></span>
+
+                    <label for="password" class="label">Password:</label>
+                    <input type="password" id="password" name="password" class="input" placeholder="Enter password">
+                    <span class="error" id="password-error"></span>
+
+                    <span class="label">Login as:</span>
+                    <div class="role-box">
+                        <label class="role-option">
+                            <input type="radio" name="role" value="student" checked>Student
+                        </label>
+                        <label class="role-option">
+                            <input type="radio" name="role" value="admin">Admin
+                        </label>
+                    </div>
+                    <span class="error" id="role-error"></span>
+
+                    <button type="submit" class="login-btn">Login</button>
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="App.js"></script>
+</body>
+
+</html>
