@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - College Management System</title>
+    <link rel="stylesheet" href="App.css">
+</head>
+
+<body>
+
+    <div class="home about-page">
+
+        <h2 class="marquee" style="margin-bottom: 1.5rem;">
+            <span>About This Portal — Department of Computer Science &amp; Engineering</span>
+        </h2>
+
+        <div class="about-section">
+            <h3>Aim &amp; Project Objective</h3>
+            <p>
+                The aim of this College Management System is to provide a clear, centralized academic record portal for managing student profiles, subject-wise marks, and attendance within a department. Instead of scattering records across disconnected sheets or manual registers, the application brings day-to-day academic tracking under one structured interface.
+            </p>
+            <p>
+                Built as a 3rd-year Computer Science &amp; Engineering mini-project, it also serves as a practical learning exercise in full-stack request handling, relational database modeling, and role-based access between administrators and students.
+            </p>
+        </div>
+
+        <div class="about-section">
+            <h3>System Overview &amp; Core Modules</h3>
+            <p>
+                The application separates workflows by user role so administrative actions stay protected while students can view their own academic status:
+            </p>
+            <ul class="about-list">
+                <li><strong>Student Directory &amp; Profiles:</strong> Create, search, update, and remove student records indexed by roll number, branch, and academic details.</li>
+                <li><strong>Marks &amp; Assessment Tracking:</strong> Record subject scores and compute overall percentages and pass/fail status consistently.</li>
+                <li><strong>Attendance Monitoring:</strong> Track classes attended versus total classes held, highlighting attendance percentages and threshold status.</li>
+                <li><strong>Role-Based Authentication:</strong> Uses hashed passwords and token-based session handling to separate Admin and Student access.</li>
+            </ul>
+        </div>
+
+        <div class="about-section">
+            <h3>Technical Stack</h3>
+            <table class="about-table">
+                <thead>
+                    <tr>
+                        <th style="width: 22%;">Component</th>
+                        <th style="width: 28%;">Technology</th>
+                        <th style="width: 50%;">Responsibility</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Backend &amp; API</strong></td>
+                        <td>FastAPI (Python)</td>
+                        <td>Exposes RESTful JSON endpoints, validates request/response payloads, and serves backend routes.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ORM &amp; Database</strong></td>
+                        <td>SQLAlchemy &amp; MySQL / SQLite</td>
+                        <td>Defines relational tables, foreign keys, and queries for users, students, marks, and attendance.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Security</strong></td>
+                        <td>JWT &amp; Password Hashing</td>
+                        <td>Authenticates users and enforces role permissions across protected endpoints.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Frontend</strong></td>
+                        <td>HTML, CSS, JavaScript</td>
+                        <td>Renders pages and frames, communicates with backend APIs, and updates UI views.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="about-section">
+            <h3>Limitations &amp; Future Goals</h3>
+            <p>
+                While functional as a departmental prototype, the current version is intentionally lightweight and leaves room for practical growth:
+            </p>
+            <ul class="about-list">
+                <li><strong>Reporting &amp; Exports:</strong> Add downloadable CSV/PDF summaries for marksheets and attendance sheets.</li>
+                <li><strong>Configuration &amp; Deployment:</strong> Move secrets/credentials strictly to environment variables and add containerized or cloud deployment setup.</li>
+                <li><strong>Testing &amp; Reliability:</strong> Add automated API tests, stronger input edge-case checks, and clearer error handling across views.</li>
+                <li><strong>Broader Academic Workflows:</strong> Extend beyond basic CRUD into timetable mapping, notices, or audit logging if needed.</li>
+            </ul>
+        </div>
+
+        <div class="about-actions">
+            <a class="home-btn" href="home.html">Back to Home</a>
+            <a class="home-btn" href="login.html">Login</a>
+            <a class="home-btn" href="register.html">Register</a>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

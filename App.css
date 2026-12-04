@@ -1,0 +1,793 @@
+/* =====================================================================
+   App.css  -  styles for the whole College Management System
+
+   COLOUR PALETTE (same colours as your original design):
+     #333                     dark header
+     rgba(58,56,56,0.898)     navigation bar
+     red                      title text
+     #cd4740 / #a93630        main buttons / hover
+     rgb(157,222,222)         light teal (logo box)
+     rgb(211,100,100)         page background (login + dashboards)
+     rgb(202,75,75)           login button
+     saddlebrown              headings
+     rgb(164,61,61)           paragraph text
+   ===================================================================== */
+
+
+/* ---------- 1. BASIC RESET ---------- */
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+a {
+    color: white;
+    text-decoration: none;
+}
+
+
+/* ---------- 2. MAIN PAGE (index.html: header + content frames) ---------- */
+.container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.header-frame {
+    width: 100%;
+    height: 180px;
+    border: none;
+    display: block;
+}
+
+.content-frame {
+    width: 100%;
+    flex: 1;
+    border: none;
+    display: block;
+}
+
+
+/* ---------- 3. HEADER + NAVIGATION (header.html) ---------- */
+header {
+    height: 125px;
+    background-color: #333;
+    color: red;
+    text-align: center;
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    width: 125px;
+    height: 125px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(157, 222, 222);
+    flex-shrink: 0;
+}
+
+.logo img {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+}
+
+.title {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+}
+
+.title h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 4px black;
+}
+
+nav {
+    height: 55px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    background-color: rgba(58, 56, 56, 0.898);
+    border-bottom: 3px solid #cd4740;
+}
+
+.nav-link {
+    background-color: #cd4740;
+    padding: 0.4rem 1.2rem;
+    margin: 0 0.6rem;
+    border-radius: 4px;
+    font-size: 1.1rem;
+}
+
+.nav-link:hover {
+    background-color: #a93630;
+}
+
+
+/* ---------- 4. HOME PAGE (home.html) ---------- */
+.home {
+    min-height: 100%;
+    width: 100%;
+    background: url("Home.png") no-repeat center center;
+    background-size: cover;
+    padding: 1px 0 2rem 0;
+}
+
+.home h2 {
+    color: saddlebrown;
+    text-align: center;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-size: 3rem;
+    margin: 0 2rem;
+    padding-top: 1.5rem;
+}
+
+.marquee {
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.marquee span {
+    display: inline-block;
+    animation: scroll 15s linear infinite;
+}
+
+@keyframes scroll {
+    0%   { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+.intro {
+    max-width: 900px;
+    margin: 1.5rem auto;
+    padding: 1.5rem 2rem;
+    background-color: rgba(255, 255, 255, 0.75);
+    border-radius: 10px;
+    border-left: 6px solid #cd4740;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    color: rgb(164, 61, 61);
+    font-size: 1.3rem;
+    line-height: 1.6;
+    text-align: center;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+}
+
+/* three feature boxes */
+.features {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.feature {
+    flex: 1;
+    min-width: 220px;
+    padding: 1.2rem;
+    text-align: center;
+    background-color: rgba(255, 255, 255, 0.85);
+    border-top: 5px solid #cd4740;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.feature h3 {
+    margin: 0 0 0.5rem 0;
+    color: saddlebrown;
+    font-size: 1.3rem;
+}
+
+.feature p {
+    margin: 0;
+    color: rgb(164, 61, 61);
+    line-height: 1.5;
+}
+
+.home-btn {
+    display: block;
+    width: 260px;
+    margin: 1rem auto 0 auto;
+    padding: 0.7rem;
+    text-align: center;
+    background-color: #cd4740;
+    border-radius: 5px;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.home-btn:hover {
+    background-color: #a93630;
+}
+
+
+/* ---------- 5. LOGIN PAGE (login.html) ---------- */
+.other {
+    padding: 0 10px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(211, 100, 100);
+}
+
+.login-container {
+    width: 370px;
+    padding: 30px;
+    background-color: white;
+    border-radius: 10px;
+    border-top: 6px solid #333;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.login-container h2 {
+    text-align: center;
+    margin: 0 0 20px 0;
+    color: saddlebrown;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-size: 2rem;
+}
+
+.login form {
+    display: flex;
+    flex-direction: column;
+}
+
+.label {
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #333;
+}
+
+.input {
+    margin-bottom: 4px;
+    padding: 10px;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.input:focus {
+    outline: none;
+    border-color: #cd4740;
+    box-shadow: 0 0 4px rgba(205, 71, 64, 0.5);
+}
+
+/* Student / Admin choice */
+.role-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 4px;
+}
+
+.role-option {
+    flex: 1;
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+    cursor: pointer;
+    color: #333;
+}
+
+.role-option input {
+    margin-right: 5px;
+}
+
+/* Login button */
+.login-btn {
+    margin-top: 14px;
+    padding: 11px;
+    background-color: rgb(202, 75, 75);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.login-btn:hover {
+    background-color: rgb(170, 55, 55);
+}
+
+/* Register page: same box as login but wider */
+.register-container {
+    width: 520px;
+    max-width: 100%;
+    margin: 20px 0;
+}
+
+.switch-text {
+    margin: 15px 0 0 0;
+    text-align: center;
+    color: #333;
+    font-size: 0.95rem;
+}
+
+.switch-text a {
+    color: #a93630;
+    font-weight: bold;
+}
+
+/* red text under a field when the value is wrong */
+.error {
+    display: block;
+    min-height: 18px;
+    margin-bottom: 8px;
+    color: #a93630;
+    font-size: 0.85rem;
+}
+
+
+/* ---------- 6. MESSAGE BOX (success / error after a button click) ---------- */
+.message {
+    display: none;
+    margin: 0 0 15px 0;
+    padding: 10px 14px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.message.success {
+    display: block;
+    background-color: rgb(157, 222, 222);
+    color: #1d4d4d;
+    border-left: 5px solid #2f8a8a;
+}
+
+.message.error-box {
+    display: block;
+    background-color: #fbe3e1;
+    color: #a93630;
+    border-left: 5px solid #a93630;
+}
+
+
+/* ---------- 7. DASHBOARD PAGES (admin + student) ---------- */
+.dashboard-page {
+    min-height: 100%;
+    background-color: rgb(211, 100, 100);
+    padding: 20px;
+}
+
+.wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* top bar with title + logout */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    background-color: #333;
+    border-radius: 10px;
+    border-bottom: 4px solid #cd4740;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.topbar h2 {
+    margin: 0;
+    color: red;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+}
+
+.welcome {
+    color: white;
+    font-size: 0.95rem;
+}
+
+/* tabs (Students | Marks | Attendance) */
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.tab {
+    padding: 9px 22px;
+    background-color: rgba(58, 56, 56, 0.898);
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.tab:hover {
+    background-color: #a93630;
+}
+
+.tab.active {
+    background-color: #cd4740;
+    font-weight: bold;
+}
+
+/* white cards */
+.card {
+    margin-bottom: 20px;
+    padding: 20px;
+    background-color: white;
+    border-radius: 10px;
+    border-top: 5px solid #cd4740;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.card h3 {
+    margin: 0 0 15px 0;
+    color: saddlebrown;
+    font-size: 1.3rem;
+}
+
+/* form grid: equal width columns, automatically fewer columns on small screens */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 5px 20px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+}
+
+.field .input {
+    width: 100%;
+}
+
+.field .input[readonly] {
+    background-color: #eee;
+}
+
+.hint {
+    margin: 0 0 4px 0;
+    font-size: 0.8rem;
+    color: #777;
+}
+
+.form-buttons {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+}
+
+/* search / filter row above a table */
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.toolbar h3 {
+    margin: 0;
+}
+
+.toolbar .input {
+    margin: 0;
+    min-width: 230px;
+}
+
+
+/* ---------- 8. BUTTONS ---------- */
+.btn {
+    padding: 9px 20px;
+    border: none;
+    border-radius: 5px;
+    background-color: #cd4740;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #a93630;
+}
+
+.btn-dark {
+    background-color: #cd4740;
+}
+
+.btn-cancel {
+    background-color: #333;
+}
+
+.btn-cancel:hover {
+    background-color: #555;
+}
+
+.btn-small {
+    padding: 5px 12px;
+    font-size: 0.85rem;
+}
+
+.btn-edit {
+    background-color: rgb(157, 222, 222);
+    color: #1d4d4d;
+}
+
+.btn-edit:hover {
+    background-color: rgb(120, 200, 200);
+}
+
+.btn-delete {
+    background-color: #a93630;
+}
+
+.btn-delete:hover {
+    background-color: #7d2621;
+}
+
+
+/* ---------- 9. TABLES ---------- */
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    padding: 11px 10px;
+    background-color: #333;
+    color: white;
+    text-align: left;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    color: #333;
+    font-size: 0.95rem;
+}
+
+tr:nth-child(even) td {
+    background-color: #fdf3f3;
+}
+
+tr:hover td {
+    background-color: rgb(225, 245, 245);
+}
+
+.empty {
+    text-align: center;
+    color: #888;
+    padding: 25px;
+}
+
+.actions {
+    white-space: nowrap;
+}
+
+/* little coloured labels: Pass / Fail / Good / Low */
+.badge {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.badge-pass,
+.badge-good {
+    background-color: rgb(157, 222, 222);
+    color: #1d4d4d;
+}
+
+.badge-fail,
+.badge-low {
+    background-color: #cd4740;
+    color: white;
+}
+
+/* attendance progress bar */
+.bar {
+    width: 120px;
+    height: 10px;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 8px;
+    background-color: #ddd;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    display: block;
+    height: 100%;
+    background-color: rgb(120, 200, 200);
+}
+
+.bar-fill.low {
+    background-color: #cd4740;
+}
+
+
+/* ---------- 10. STUDENT DASHBOARD EXTRAS ---------- */
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat {
+    flex: 1 1 180px;
+    padding: 15px;
+    text-align: center;
+    background-color: white;
+    border-bottom: 5px solid #cd4740;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.stat .number {
+    display: block;
+    color: saddlebrown;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-size: 2rem;
+}
+
+.stat .caption {
+    color: rgb(164, 61, 61);
+    font-size: 0.9rem;
+}
+
+.profile {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px 30px;
+}
+
+.profile div {
+    color: #333;
+}
+
+.profile b {
+    display: block;
+    color: rgb(164, 61, 61);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+
+/* ---------- 11. SMALL SCREENS ---------- */
+@media (max-width: 700px) {
+    .title h1 {
+        font-size: 1.3rem;
+        letter-spacing: 0;
+    }
+
+    .nav-link {
+        padding: 0.3rem 0.7rem;
+        margin: 0 0.3rem;
+        font-size: 0.95rem;
+    }
+
+    .home h2 {
+        font-size: 1.8rem;
+    }
+
+    .intro {
+        font-size: 1.05rem;
+    }
+
+    .login-container {
+        width: 90%;
+    }
+}
+
+/* "About Us" Page Starts*/
+.about-page {
+    width: 100%;
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 1.5rem 2.5rem;
+    text-align: left;
+}
+
+.about-section {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 1.75rem;
+    padding: 1.25rem 1.5rem;
+    background: rgba(255, 255, 255, 0.72);
+    border-left: 4px solid saddlebrown;
+}
+
+.about-section h3 {
+    color: saddlebrown;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+    font-size: 1.35rem;
+}
+
+.about-section p {
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+    line-height: 1.65;
+    color: #222;
+}
+
+.about-section p:last-child {
+    margin-bottom: 0;
+}
+
+.about-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.5rem;
+    font-family: Arial, sans-serif;
+    font-size: 0.95rem;
+}
+
+.about-table th,
+.about-table td {
+    padding: 0.65rem 0.85rem;
+    border: 1px solid #c9b7b7;
+    text-align: left;
+    vertical-align: top;
+}
+
+.about-table th {
+    background-color: rgb(211, 100, 100);
+    color: #fff;
+}
+
+.about-table tr:nth-child(even) {
+    background-color: rgba(245, 240, 240, 0.85);
+}
+
+.about-list {
+    margin: 0.25rem 0 0 1.25rem;
+    padding: 0;
+    line-height: 1.7;
+    color: #222;
+}
+
+.about-list li {
+    margin-bottom: 0.5rem;
+}
+
+.about-actions {
+    width: 100%;
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+}
+
+.about-actions .home-btn {
+    margin: 0;
+    width: auto;
+    padding: 0.7rem 1.5rem;
+}
